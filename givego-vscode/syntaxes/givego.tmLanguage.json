@@ -1,0 +1,105 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Givego",
+  "scopeName": "source.givego",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#string" },
+    { "include": "#number" },
+    { "include": "#control-keyword" },
+    { "include": "#predicate-keyword" },
+    { "include": "#logical-operator" },
+    { "include": "#pipe-operator" },
+    { "include": "#arrow-operator" },
+    { "include": "#comparison-operator" },
+    { "include": "#wildcard" },
+    { "include": "#function" },
+    { "include": "#locale" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.givego",
+      "match": "#.*$"
+    },
+    "string": {
+      "name": "string.quoted.double.givego",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.givego",
+          "match": "\\\\[nrt\\\\\"']"
+        }
+      ]
+    },
+    "number": {
+      "name": "constant.numeric.givego",
+      "match": "-?\\b\\d+(\\.\\d+)?\\b"
+    },
+    "control-keyword": {
+      "name": "keyword.control.givego",
+      "match": "\\b(transform|filter|drop|keep)\\b"
+    },
+    "logical-operator": {
+      "name": "keyword.control.givego",
+      "match": "\\b(and|or|not)\\b"
+    },
+    "predicate-keyword": {
+      "name": "keyword.control.givego",
+      "match": "\\b(is|empty|nonempty|matches)\\b"
+    },
+    "pipe-operator": {
+      "name": "keyword.control.flow.givego",
+      "match": "\\|>"
+    },
+    "arrow-operator": {
+      "name": "keyword.control.arrow.givego",
+      "match": "=>"
+    },
+    "comparison-operator": {
+      "name": "keyword.operator.givego",
+      "match": "(==|!=|>=|<=|>|<)"
+    },
+    "wildcard": {
+      "name": "keyword.control.wildcard.givego",
+      "match": "\\*"
+    },
+    "function": {
+      "name": "support.function.givego",
+      "match": "\\b(strip|trim|lower|upper|replace|rename|to-decimal|to-int|to-text|parse-date|default|regex-replace)\\b"
+    },
+    "locale": {
+      "name": "constant.language.locale.givego",
+      "match": ":[a-z]+"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.block.begin.givego",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.definition.block.end.givego",
+          "match": "\\}"
+        },
+        {
+          "name": "punctuation.definition.group.begin.givego",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.definition.group.end.givego",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.separator.comma.givego",
+          "match": ","
+        },
+        {
+          "name": "keyword.control.colon.givego",
+          "match": ":"
+        }
+      ]
+    }
+  }
+}

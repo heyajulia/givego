@@ -1,0 +1,73 @@
+{
+  "name": "givego",
+  "displayName": "Givego",
+  "description": "Language support for the givego DSL - a pipeline-based language for transforming Excel data",
+  "version": "0.1.0",
+  "publisher": "givego",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:givego"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "givego",
+        "aliases": [
+          "Givego",
+          "givego"
+        ],
+        "extensions": [
+          ".givego"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "givego",
+        "scopeName": "source.givego",
+        "path": "./syntaxes/givego.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Givego",
+      "properties": {
+        "givego.lsp.path": {
+          "type": "string",
+          "default": "givego",
+          "description": "Path to the givego executable"
+        },
+        "givego.lsp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Language Server"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0"
+  }
+}

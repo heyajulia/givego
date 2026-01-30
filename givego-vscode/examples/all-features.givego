@@ -1,0 +1,55 @@
+# Single-line comment
+# Another comment with special chars: @#$%^&*
+transform *:
+  # String operations
+  "Column A" |> trim |> lower |> upper |> rename "column_a"
+  "Column B" |> strip "€$" |> replace "," "." |> rename "col_b"
+  # Type conversions
+  "Price" |> to-decimal |> rename "price"
+  "Count" |> to-int |> rename "count"
+  "Notes" |> to-text |> rename "notes"
+  # Regex operations
+  "Phone" |> regex-replace "\\s+" "" |> rename "phone"
+  # Default values
+  "Optional" |> default 0 |> rename "optional"
+  "Text" |> default "N/A" |> rename "text_field"
+
+transform "SpecificSheet":
+  # Date parsing with locale
+  "Datum" |> parse-date "2 January 2006" :dutch |> rename "date"
+  # Date parsing with explicit replacements
+  "Date2" |>
+    parse-date "2 January 2006" {
+    "januari" => "January",
+    "februari" => "February",
+  } |> rename "date2"
+  # String escapes
+  "Escaped" |> replace "\t" " " |> replace "\n" " " |> rename "cleaned"
+  # Multi-line pipeline
+  "Complex" |> strip "€" |> trim |> replace "," "." |> to-decimal |> rename "amount"
+  # Filter with comparison operators
+  filter "amount" > 0
+  filter "count" >= 10
+  filter "price" < 100.5
+  filter "quantity" <= 5
+  filter "status" == "active"
+  filter "type" != "deleted"
+  # Filter with predicates
+  filter "name" is nonempty
+  filter "deleted_at" is empty
+  filter "code" matches "^[A-Z]{3}$"
+  # Complex filters with logical operators
+  filter "amount" > 0 and "status" == "active"
+  filter "type" == "A" or "type" == "B"
+  filter not "archived" is empty
+  filter "price" > 10 and "price" < 100 or "override" == "yes"
+  # Drop and keep
+  drop "TempColumn", "UnusedField", "Debug"
+  keep "id", "name", "amount", "date"
+
+# Numbers: integers and decimals
+transform "Numbers":
+  filter "value" > 42
+  filter "ratio" < -3.14
+  filter "score" >= 99.9
+  "Amount" |> default -100.5 |> rename "amt"
